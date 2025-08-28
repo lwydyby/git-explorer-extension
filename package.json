@@ -1,0 +1,198 @@
+{
+  "name": "git-explorer-extension",
+  "icon": "images/icon.png",
+  "displayName": "Git Explorer Extension",
+  "description": "An extension that adds Git options to the Explorer context menu",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "publisher": "liwei0831",
+  "files": [
+    "images/icon.png",
+    "out/",
+    "package.json",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lwydyby/git-explorer-extension.git"
+  },
+  "keywords": [
+    "git"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitExplorer.commitFile",
+        "title": "Commit File"
+      },
+      {
+        "command": "gitExplorer.add",
+        "title": "+Add"
+      },
+      {
+        "command": "gitExplorer.annotateWithGitBlame",
+        "title": "Annotate With Git Blame"
+      },
+      {
+        "command": "gitExplorer.clearGitBlame",
+        "title": "Clear Git Blame"
+      },
+      {
+        "command": "gitExplorer.showDiff",
+        "title": "Show Diff"
+      },
+      {
+        "command": "gitExplorer.compareWithRevision",
+        "title": "Compare with Revision"
+      },
+      {
+        "command": "gitExplorer.compareWithBranchOrTag",
+        "title": "Compare With Branch Or Tag"
+      },
+      {
+        "command": "gitExplorer.showHistory",
+        "title": "Show History"
+      },
+      {
+        "command": "gitExplorer.rollback",
+        "title": "Rollback"
+      },
+      {
+        "command": "gitExplorer.push",
+        "title": "Push"
+      },
+      {
+        "command": "gitExplorer.pull",
+        "title": "Pull"
+      },
+      {
+        "command": "gitExplorer.fetch",
+        "title": "Fetch"
+      },
+      {
+        "command": "gitExplorer.merge",
+        "title": "Merge"
+      },
+      {
+        "command": "gitExplorer.rebase",
+        "title": "Rebase"
+      },
+
+      {
+        "command": "gitExplorer.newBranch",
+        "title": "+New Branch"
+      },
+      {
+        "command": "gitExplorer.newTag",
+        "title": "New Tag"
+      },
+      {
+        "command": "gitExplorer.abort",
+        "title": "Abort"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "gitExplorer.menu",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "gitExplorer.clearGitBlame",
+          "group": "git"
+        }
+      ],
+      "gitExplorer.menu": [
+        {
+          "command": "gitExplorer.commitFile",
+          "group": "1_commit@1"
+        },
+        {
+          "command": "gitExplorer.add",
+          "group": "1_commit@2"
+        },
+        {
+          "command": "gitExplorer.annotateWithGitBlame",
+          "group": "2_history@1"
+        },
+        {
+          "command": "gitExplorer.showDiff",
+          "group": "2_history@2"
+        },
+        {
+          "command": "gitExplorer.compareWithRevision",
+          "group": "2_history@3"
+        },
+        {
+          "command": "gitExplorer.compareWithBranchOrTag",
+          "group": "2_history@4"
+        },
+        {
+          "command": "gitExplorer.showHistory",
+          "group": "2_history@5"
+        },
+        {
+          "command": "gitExplorer.rollback",
+          "group": "3_operations@1"
+        },
+        {
+          "command": "gitExplorer.push",
+          "group": "4_remote@1"
+        },
+        {
+          "command": "gitExplorer.fetch",
+          "group": "4_remote@3"
+        },
+        {
+          "command": "gitExplorer.merge",
+          "group": "5_branch@1"
+        },
+        {
+          "command": "gitExplorer.rebase",
+          "group": "5_branch@2"
+        },
+
+        {
+          "command": "gitExplorer.abort",
+          "group": "5_branch@3"
+        },
+        {
+          "command": "gitExplorer.newBranch",
+          "group": "5_branch@4"
+        },
+        {
+          "command": "gitExplorer.newTag",
+          "group": "5_branch@5"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "gitExplorer.menu",
+        "label": "Git"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {}
+}
